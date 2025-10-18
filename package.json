@@ -1,0 +1,44 @@
+{
+  "name": "test-lancedb-transcript",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "tsc && time node ./_dist/index.js",
+    "prettier": "prettier --write ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@huggingface/transformers": "^3.1.2",
+    "@langchain/community": "^0.3.36",
+    "@langchain/core": "^0.3.42",
+    "@langchain/langgraph": "^0.2.57",
+    "@langchain/openai": "^0.4.5",
+    "@types/handlebars": "^4.1.0",
+    "@types/pino": "^7.0.5",
+    "axios": "^1.8.3",
+    "dotenv": "^16.4.7",
+    "handlebars": "^4.7.8",
+    "kill-port": "^2.0.1",
+    "langchain": "^0.3.19",
+    "ollama": "^0.5.11",
+    "openai": "^4.83.0",
+    "p-limit": "^6.2.0",
+    "pino": "^9.6.0",
+    "prettier": "^3.4.2",
+    "source-map-support": "^0.5.21",
+    "tcp-port-used": "^1.0.2",
+    "tiktoken": "^1.0.17",
+    "typescript": "^5.7.2",
+    "vectordb": "^0.14.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "pino-pretty": "^13.0.0",
+    "ts-node": "^10.9.2"
+  }
+}

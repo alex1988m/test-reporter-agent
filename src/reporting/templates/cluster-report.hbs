@@ -1,0 +1,74 @@
+## 📊 Error Analysis Report (Cluster: {{clusterId}})
+
+## 📈 Summary
+- 🧪 **Test:** `{{{suiteName}}} > {{{testName}}}`
+{{#if testPurpose}}
+- 🎯 **Test Purpose:** {{{testPurpose}}}
+{{/if}}
+{{#if primaryFailureCause}}
+- ❗ **Primary Cause:** **{{{primaryFailureCause}}}**
+{{/if}}
+- 🔗 **RP Link:** {{{rpTestItemLink launchId testItemId}}}
+
+## 🤔 Error Classification
+- 🏷️ **Error Type:** {{errorType}}
+{{#if granularErrorType}}
+- 🔬 **Granular Type:** {{granularErrorType}}
+{{/if}}
+- 💯 **Confidence:** {{formatConfidence errorTypeConfidence}}
+{{#if defectTypeLowConfidenceReason}}
+- ⚠️ **Low Confidence Reason:** {{{defectTypeLowConfidenceReason}}}
+{{/if}}
+{{#if errorTypeRationale}}
+- 📜 **Rationale:** {{{errorTypeRationale}}}
+{{/if}}
+- ❓ **Flakiness Assessment:** {{#if isFlaky}}Likely Flaky{{else}}Not Likely Flaky{{/if}}
+{{#if issueComment}}
+- 💬 **Issue Comment:** {{{issueComment}}}
+{{/if}}
+
+{{#if (or fixSuggestion fixSuggestionLowConfidenceReason)}}
+## 💡 Suggested Fix
+{{#if fixConfidence}}
+- 💯 **Confidence:** {{formatConfidence fixConfidence}}
+{{/if}}
+{{#if fixSuggestion}}
+- 🛠️ **Target:** {{fixTarget}}
+- ⚙️ **Nature:** {{fixNature}}
+- 📝 **Suggestion:** **{{{fixSuggestion}}}**
+{{#if fixRationale}}
+- 📜 **Rationale:** {{{fixRationale}}}
+{{/if}}
+{{#if codeChanges}}
+- 💻 **Implementation:**
+{{{formatCodeChanges codeChanges}}}
+{{/if}}
+{{/if}}
+{{#if fixSuggestionLowConfidenceReason}}
+- 📝 **Status:** Fix suggestion could not be determined due to low confidence.
+- ⚠️ **Reason:** {{{fixSuggestionLowConfidenceReason}}}
+{{/if}}
+{{/if}}
+
+{{#if preventionStrategy}}
+## 🛡️ Prevention Strategy
+{{#each preventionStrategy}}
+- {{{this}}}
+{{/each}}
+
+{{/if}}
+
+## 📄 Details
+{{#if errorStack}}
+📑 Original Error Stack
+```
+{{{errorStack}}}
+```
+{{/if}}
+
+{{#if similarTests}}
+## 👯 Similar Tests ({{similarTests.length}})
+{{#each similarTests}}
+- {{{this}}}
+{{/each}}
+{{/if}}

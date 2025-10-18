@@ -1,0 +1,62 @@
+# 🚀 Launch Report: {{teamName}} (ID: {{launchId}})
+
+📅 **Analysis Date:** {{currentDate}}
+
+## 📝 General Launch Information (from Report Portal)
+*   **🏷️ Attributes:**
+{{#if launchDetails.attributes.length}}
+{{#each launchDetails.attributes}}
+    *   `{{this.key}}`: `{{this.value}}`
+{{/each}}
+{{/if}}
+    
+## 🧠 AI-Generated Launch Analysis (Detailed Summary)
+{{#with detailedSummaryData}}
+*   **Total Failed Tests (AI):** {{launchInfo.totalFailedTests}}
+*   **Total Error Clusters (AI):** {{launchInfo.totalClusters}}
+    
+## 💥 Impact Assessment
+*   **Overall Severity:** {{impact.overallSeverity}}
+*   **Affected Areas/Services:**
+{{#if impact.areas.length}}
+{{#each impact.areas}}
+    *   {{{this}}}
+{{/each}}
+{{/if}}
+*   **Low Confidence Assessment:** {{{impact.confidenceAssessment}}}
+
+## 🔑 Key Findings
+{{#if keyFindings.length}}
+{{#each keyFindings}}
+*   {{{this}}}
+{{/each}}
+{{/if}}
+
+## 📉 Failure Distribution
+{{#if failureDistribution.length}}
+{{#each failureDistribution}}
+*   **Category:** {{{this.category}}}
+    *   **Count:** {{this.count}}
+{{#if this.confidenceLevel}}
+    *   **Confidence:** {{this.confidenceLevel}}%
+{{/if}}
+{{/each}}
+{{/if}}
+
+### 👉 Recommended Focus Areas
+{{#if recommendedFocus.length}}
+{{#each recommendedFocus}}
+*   {{{this}}}
+{{/each}}
+{{/if}}
+{{/with}}
+
+## 🧩 Cluster Analysis Details
+{{#if agentStates.length}}
+    {{#each agentStates}}
+        {{#if this.finalReport}}
+---
+{{{this.finalReport}}}
+        {{/if}}
+    {{/each}}
+{{/if}}

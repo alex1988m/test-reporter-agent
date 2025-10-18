@@ -1,0 +1,60 @@
+# Manager Report
+*Report generated on: {{currentDate}}*
+
+## 📊 Overall AI Analysis
+{{#with llmSummaryData}}
+### 📝 Executive Summary
+{{#if overallSummary}}
+{{{overallSummary}}}
+{{/if}}
+
+{{#if keyAchievements.length}}
+### ✨ Key Achievements
+{{#each keyAchievements}}
+*   **{{{this.description}}}**{{#if this.estimatedImpact}} *(Impact: {{{this.estimatedImpact}}})*{{/if}}
+{{/each}}
+{{/if}}
+
+{{#if criticalIssues.length}}
+### ❗ Critical Issues
+{{#each criticalIssues}}
+*   **{{{this.description}}}**{{#if this.estimatedImpact}} *(Impact: {{{this.estimatedImpact}}})*{{/if}}
+{{/each}}
+{{/if}}
+
+{{#if recurringThemes.length}}
+### 🔄 Recurring Themes
+{{#each recurringThemes}}
+*   **{{{this.description}}}**{{#if this.estimatedImpact}} *(Impact: {{{this.estimatedImpact}}})*{{/if}}
+{{/each}}
+{{/if}}
+
+{{#if recommendedFocusAreas.length}}
+### 🎯 Recommended Focus Areas
+{{#each recommendedFocusAreas}}
+*   {{{this}}}
+{{/each}}
+{{/if}}
+{{/with}}
+
+---
+## 🚀 Processed Launches Overview (Total: {{totalLaunches}})
+*   **Successfully Processed:** {{successfulLaunches}} ✅
+*   **Processing Failed:** {{failedLaunches}} ❌
+
+{{#if processedLaunches.length}}
+### 📋 Individual Launch Details:
+{{#each processedLaunches}}
+---
+**Launch ID:** `{{this.launchId}}`
+**Team Name:** {{{this.teamName}}}
+**Processing Status:** {{#if (eq this.status "success")}}✅ Success{{else}}❌ Error{{/if}}
+{{#if this.conciseSummary}}
+**Concise Summary:**
+{{{this.conciseSummary}}}
+{{/if}}
+{{#if this.error}}
+**Processing Error Details:** {{{this.error}}}
+{{/if}}
+{{/each}}
+{{/if}}
